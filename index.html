@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zema Coffee House - Customer Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --bg: #F7F3F0;
+            --card: #FFFFFF;
+            --accent: #00704A;
+            --secondary: #D4AF37;
+            --muted: #8B7355;
+            --success: #2EA44F;
+            --warm: #6F4E37;
+            --cream: #F5F5DC;
+        }
+        
+        .starbucks-gradient {
+            background: linear-gradient(135deg, #00704A 0%, #228B22 50%, #32CD32 100%);
+        }
+        
+        .warm-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4A460 50%, #DEB887 100%);
+        }
+        
+        .coffee-gradient {
+            background: linear-gradient(135deg, #6F4E37 0%, #8B4513 50%, #A0522D 100%);
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .smooth-bounce {
+            animation: smoothBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes smoothBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 112, 74, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 112, 74, 0.6); }
+        }
+        
+        .robot-float {
+            animation: robotFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes robotFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(1deg); }
+            50% { transform: translateY(-5px) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(-1deg); }
+        }
+        
+        .coffee-steam {
+            animation: coffeeStream 3s ease-in-out infinite;
+        }
+        
+        @keyframes coffeeStream {
+            0%, 100% { opacity: 0.7; transform: translateY(0px) scale(1); }
+            50% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+        }
+        
+        .steaming-mug {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .steam {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+        
+        .steam-1 { animation: steam 2s ease-in-out infinite; animation-delay: 0s; }
+        .steam-2 { animation: steam 2s ease-in-out infinite; animation-delay: 0.5s; }
+        .steam-3 { animation: steam 2s ease-in-out infinite; animation-delay: 1s; }
+        
+        @keyframes steam {
+            0%, 100% { opacity: 0; transform: translateX(-50%) translateY(0px) scale(1); }
+            50% { opacity: 0.8; transform: translateX(-50%) translateY(-15px) scale(1.2); }
+        }
+        
+        .menu-item-enter {
+            animation: menuItemEnter 0.5s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+        }
+        
+        @keyframes menuItemEnter {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .order-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .order-ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .order-ripple:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        .category-tab {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, #00704A, #228B22);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .order-summary-slide {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .order-summary-slide.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen" style="background: linear-gradient(135deg, #F7F3F0 0%, #E8DDD4 50%, #D4C4B0 100%);">
+    
+    <!-- Customer App Container -->
+    <div id="customerApp" class="min-h-screen relative overflow-hidden">
+        
+        <!-- Header -->
+        <header class="fixed top-0 left-0 right-0 z-50 glass-morphism border-b border-white/20">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="steaming-mug">
+                        <div class="w-12 h-12 coffee-gradient rounded-full flex items-center justify-center text-2xl">
+                            ☕
+                        </div>
+                        <div class="steam steam-1">💨</div>
+                        <div class="steam steam-2">💨</div>
+                        <div class="steam steam-3">💨</div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Zema Coffee House</h1>
+                        <p class="text-sm text-gray-600">Premium Coffee Experience</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="#owner-app" onclick="switchToOwnerApp()" class="px-4 py-2 bg-white/50 rounded-xl font-medium transition-all hover:bg-white/70">
+                        👨‍💼 Owner Portal
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div id="welcome" class="screen active pt-20">
+            <div class="min-h-screen flex items-center justify-center p-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    
+                    <!-- Robot Avatar with Steaming Coffee -->
+                    <div class="mb-12 robot-float">
+                        <div class="w-48 h-48 mx-auto mb-8 relative">
+                            <div class="w-full h-full starbucks-gradient rounded-full flex items-center justify-center pulse-glow">
+                                <div class="text-8xl">🤖</div>
+                            </div>
+                            <!-- Steaming Coffee Effect -->
+                            <div class="absolute -top-4 -right-4">
+                                <div class="steaming-mug">
+                                    <div class="text-4xl">☕</div>
+                                    <div class="steam steam-1">💨</div>
+                                    <div class="steam steam-2">💨</div>
+                                    <div class="steam steam-3">💨</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Welcome Message -->
+                    <div class="fade-in-up" style="animation-delay: 0.2s;">
+                        <h1 class="text-6xl font-bold text-gray-800 mb-6">
+                            Welcome to <span class="text-transparent bg-clip-text starbucks-gradient">Zema Coffee House</span>
+                        </h1>
+                        <p class="text-2xl text-gray-600 mb-12 leading-relaxed">
+                            Your AI barista is ready to craft the perfect coffee experience
+                        </p>
+                    </div>
+                    
+                    <!-- Dining Option Selection -->
+                    <div class="fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="bg-white/80 backdrop-blur-lg rounded-3xl p-8 shadow-2xl mb-8 max-w-3xl mx-auto">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-8">How would you like to enjoy your order?</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <button onclick="selectDiningOption('eat-in')" class="dining-option-btn group bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 border-2 border-gray-200 hover:border-green-300 rounded-2xl p-8 transition-all card-hover">
+                                    <div class="text-6xl mb-4 group-hover:scale-110 transition-transform">🍽️</div>
+                                    <div class="font-bold text-2xl text-gray-800 mb-2">Eat In</div>
+                                    <div class="text-gray-600">Enjoy your meal in our cozy cafe</div>
+                                </button>
+                                <button onclick="selectDiningOption('take-out')" class="dining-option-btn group bg-white hover:bg-gradient-to-br hover:from-amber-50 hover:to-orange-100 border-2 border-gray-200 hover:border-amber-300 rounded-2xl p-8 transition-all card-hover">
+                                    <div class="text-6xl mb-4 group-hover:scale-110 transition-transform">🥤</div>
+                                    <div class="font-bold text-2xl text-gray-800 mb-2">Take Out</div>
+                                    <div class="text-gray-600">Quick pickup for on-the-go</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Party Size Screen -->
+        <div id="party-size" class="screen pt-20">
+            <div class="min-h-screen flex items-center justify-center p-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    
+                    <!-- Back Button -->
+                    <div class="absolute top-24 left-6">
+                        <button onclick="showScreen('welcome')" class="bg-white/80 hover:bg-white/90 backdrop-blur-lg rounded-2xl p-3 shadow-lg transition-all">
+                            <span class="text-2xl">←</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Party Size Selection -->
+                    <div class="fade-in-up">
+                        <div class="steaming-mug mb-8">
+                            <div class="text-6xl">☕</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-5xl font-bold text-gray-800 mb-6">How many in your party?</h1>
+                        <p class="text-xl text-gray-600 mb-12">This helps us prepare the perfect experience</p>
+                        
+                        <div class="bg-white/80 backdrop-blur-lg rounded-3xl p-8 shadow-2xl mb-8 max-w-2xl mx-auto">
+                            <div class="grid grid-cols-4 gap-4">
+                                <button onclick="selectPartySize(1)" class="party-btn group bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 border-2 border-gray-200 hover:border-green-300 rounded-2xl p-6 transition-all card-hover">
+                                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">👤</div>
+                                    <div class="font-bold text-gray-800">1 Person</div>
+                                </button>
+                                <button onclick="selectPartySize(2)" class="party-btn group bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 border-2 border-gray-200 hover:border-green-300 rounded-2xl p-6 transition-all card-hover">
+                                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">👥</div>
+                                    <div class="font-bold text-gray-800">2 People</div>
+                                </button>
+                                <button onclick="selectPartySize(3)" class="party-btn group bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 border-2 border-gray-200 hover:border-green-300 rounded-2xl p-6 transition-all card-hover">
+                                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">👨‍👩‍👧</div>
+                                    <div class="font-bold text-gray-800">3 People</div>
+                                </button>
+                                <button onclick="selectPartySize(4)" class="party-btn group bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 border-2 border-gray-200 hover:border-green-300 rounded-2xl p-6 transition-all card-hover">
+                                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">👨‍👩‍👧‍👦</div>
+                                    <div class="font-bold text-gray-800">4+ People</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Selection Screen -->
+        <div id="table-selection" class="screen pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-6xl mx-auto">
+                    
+                    <!-- Back Button -->
+                    <div class="absolute top-24 left-6">
+                        <button onclick="showScreen('party-size')" class="bg-white/80 hover:bg-white/90 backdrop-blur-lg rounded-2xl p-3 shadow-lg transition-all">
+                            <span class="text-2xl">←</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Table Selection Header -->
+                    <div class="text-center mb-12 fade-in-up">
+                        <div class="steaming-mug mb-6">
+                            <div class="text-6xl">🪑</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-5xl font-bold text-gray-800 mb-4">Choose Your Table</h1>
+                        <p class="text-xl text-gray-600">Select an available table for your party of <span id="partySizeDisplay">1</span></p>
+                    </div>
+                    
+                    <!-- Table Legend -->
+                    <div class="flex justify-center mb-8 fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="bg-white/80 backdrop-blur-lg rounded-2xl p-4 shadow-xl flex space-x-6">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 bg-green-100 border-2 border-green-300 rounded"></div>
+                                <span class="text-sm font-medium text-gray-700">Available</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 bg-red-100 border-2 border-red-300 rounded"></div>
+                                <span class="text-sm font-medium text-gray-700">Occupied</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 bg-blue-100 border-2 border-blue-300 rounded"></div>
+                                <span class="text-sm font-medium text-gray-700">Selected</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Table Layout -->
+                    <div class="bg-white/80 backdrop-blur-lg rounded-3xl p-8 shadow-2xl fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="grid grid-cols-4 gap-6" id="customerTableMap">
+                            <!-- Tables will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Continue Button -->
+                    <div class="text-center mt-8 fade-in-up" style="animation-delay: 0.6s;">
+                        <button id="continueToMenuBtn" onclick="proceedToMenu()" class="order-ripple starbucks-gradient text-white px-12 py-6 rounded-2xl text-xl font-bold shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105 opacity-50 cursor-not-allowed" disabled>
+                            <span class="flex items-center space-x-3">
+                                <span>Continue to Menu</span>
+                                <span class="text-2xl">→</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Pick Screen (Take Out) -->
+        <div id="quick-pick" class="screen pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-6xl mx-auto">
+                    
+                    <!-- Back Button -->
+                    <div class="absolute top-24 left-6">
+                        <button onclick="showScreen('party-size')" class="bg-white/80 hover:bg-white/90 backdrop-blur-lg rounded-2xl p-3 shadow-lg transition-all">
+                            <span class="text-2xl">←</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Pick Header -->
+                    <div class="text-center mb-12 fade-in-up">
+                        <div class="steaming-mug mb-6">
+                            <div class="text-6xl">⚡</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-5xl font-bold text-gray-800 mb-4">Quick Picks</h1>
+                        <p class="text-xl text-gray-600">Our most popular items for a quick takeout experience</p>
+                    </div>
+                    
+                    <!-- Popular Items Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" id="quickPickGrid">
+                        <!-- Quick pick items will be populated here -->
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex justify-center space-x-6 fade-in-up" style="animation-delay: 0.6s;">
+                        <button onclick="showScreen('menu')" class="bg-white/80 hover:bg-white/90 backdrop-blur-lg text-gray-800 px-8 py-4 rounded-2xl font-bold text-lg shadow-lg hover:shadow-xl transition-all">
+                            Browse Full Menu
+                        </button>
+                        <button onclick="proceedToPickupTime()" class="order-ripple starbucks-gradient text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
+                            Continue to Pickup Time
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pickup Time Screen -->
+        <div id="pickup-time" class="screen pt-20">
+            <div class="min-h-screen flex items-center justify-center p-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    
+                    <!-- Back Button -->
+                    <div class="absolute top-24 left-6">
+                        <button onclick="goBackFromPickupTime()" class="bg-white/80 hover:bg-white/90 backdrop-blur-lg rounded-2xl p-3 shadow-lg transition-all">
+                            <span class="text-2xl">←</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Pickup Time Selection -->
+                    <div class="fade-in-up">
+                        <div class="steaming-mug mb-8">
+                            <div class="text-6xl">⏰</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-5xl font-bold text-gray-800 mb-6">When would you like to pick up?</h1>
+                        <p class="text-xl text-gray-600 mb-12">Choose your preferred pickup time</p>
+                        
+                        <div class="bg-white/80 backdrop-blur-lg rounded-3xl p-8 shadow-2xl mb-8 max-w-2xl mx-auto">
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <button onclick="selectPickupOption('asap')" class="pickup-option-btn group bg-white hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 border-2 border-gray-200 hover:border-green-300 rounded-2xl p-6 transition-all card-hover">
+                                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">🚀</div>
+                                    <div class="font-bold text-xl text-gray-800 mb-1">ASAP</div>
+                                    <div class="text-gray-600 text-sm">Ready in 10-15 minutes</div>
+                                </button>
+                                <button onclick="selectPickupOption('scheduled')" class="pickup-option-btn group bg-white hover:bg-gradient-to-br hover:from-blue-50 hover:to-blue-100 border-2 border-gray-200 hover:border-blue-300 rounded-2xl p-6 transition-all card-hover">
+                                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">📅</div>
+                                    <div class="font-bold text-xl text-gray-800 mb-1">Schedule</div>
+                                    <div class="text-gray-600 text-sm">Choose specific time</div>
+                                </button>
+                            </div>
+                            
+                            <!-- Time Slots (shown when scheduled is selected) -->
+                            <div id="timeSlots" class="hidden">
+                                <h3 class="text-lg font-bold text-gray-800 mb-4">Available Times Today</h3>
+                                <div class="grid grid-cols-3 gap-3" id="timeSlotsGrid">
+                                    <!-- Time slots will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Continue Button -->
+                        <button id="continueToCheckoutBtn" onclick="proceedToCheckout()" class="order-ripple starbucks-gradient text-white px-12 py-6 rounded-2xl text-xl font-bold shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105 opacity-50 cursor-not-allowed" disabled>
+                            <span class="flex items-center space-x-3">
+                                <span>Place Order</span>
+                                <span class="text-2xl">→</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Screen -->
+        <div id="menu" class="screen pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-7xl mx-auto">
+                    
+                    <!-- Menu Header -->
+                    <div class="text-center mb-12 fade-in-up">
+                        <div class="steaming-mug mb-6">
+                            <div class="text-6xl">☕</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-5xl font-bold text-gray-800 mb-4">Our Premium Menu</h1>
+                        <p class="text-xl text-gray-600">Crafted with passion, served with love</p>
+                    </div>
+                    
+                    <!-- Category Tabs -->
+                    <div class="flex justify-center mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="bg-white/80 backdrop-blur-lg rounded-2xl p-2 shadow-xl">
+                            <button onclick="showCategory('coffee')" class="category-tab active px-8 py-4 rounded-xl font-bold transition-all" data-category="coffee">
+                                ☕ Coffee
+                            </button>
+                            <button onclick="showCategory('pastries')" class="category-tab px-8 py-4 rounded-xl font-bold transition-all" data-category="pastries">
+                                🥐 Pastries
+                            </button>
+                            <button onclick="showCategory('sandwiches')" class="category-tab px-8 py-4 rounded-xl font-bold transition-all" data-category="sandwiches">
+                                🥪 Sandwiches
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Items Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" id="menuGrid">
+                        <!-- Menu items will be populated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary Sidebar -->
+            <div id="orderSummary" class="fixed right-0 top-20 bottom-0 w-96 bg-white shadow-2xl order-summary-slide">
+                <div class="p-6 h-full flex flex-col">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Your Order</h3>
+                        <button onclick="toggleOrderSummary()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                    </div>
+                    
+                    <div id="orderItems" class="flex-1 overflow-y-auto mb-6">
+                        <p class="text-gray-500 text-center py-8">No items added yet</p>
+                    </div>
+                    
+                    <div class="border-t pt-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xl font-bold">Total:</span>
+                            <span class="text-2xl font-bold text-green-600" id="orderTotal">$0.00</span>
+                        </div>
+                        <button onclick="proceedToCheckout()" class="w-full starbucks-gradient text-white py-4 rounded-2xl font-bold text-lg hover:shadow-lg transition-all">
+                            Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Success Screen -->
+        <div id="checkout" class="screen pt-20">
+            <div class="min-h-screen flex items-center justify-center p-6">
+                <div class="max-w-2xl mx-auto text-center">
+                    <div class="fade-in-up">
+                        <div class="steaming-mug mb-8">
+                            <div class="text-8xl">☕</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-5xl font-bold text-gray-800 mb-6" id="checkoutTitle">Order Placed Successfully! 🎉</h1>
+                        <p class="text-xl text-gray-600 mb-8" id="checkoutSubtitle">Your delicious order is being prepared with care</p>
+                        
+                        <!-- Pickup Time Display (for takeout orders) -->
+                        <div id="pickupTimeDisplay" class="hidden mb-8">
+                            <div class="bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-300 rounded-3xl p-6 shadow-xl">
+                                <div class="flex items-center justify-center space-x-3 mb-2">
+                                    <span class="text-3xl">⏰</span>
+                                    <span class="text-2xl font-bold text-amber-800">Pickup Time</span>
+                                </div>
+                                <div class="text-4xl font-bold text-amber-900" id="selectedPickupTime"></div>
+                                <div class="text-amber-700 mt-2" id="pickupMessage"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/80 backdrop-blur-lg rounded-3xl p-8 shadow-2xl mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Order Details</h2>
+                            <div id="checkoutOrderDetails" class="text-left">
+                                <!-- Order details will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetToWelcome()" class="starbucks-gradient text-white px-8 py-4 rounded-2xl font-bold text-lg hover:shadow-lg transition-all">
+                            Place Another Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-6">
+        <!-- Add/Edit Menu Item Modal -->
+        <div id="menuItemModal" class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800" id="menuModalTitle">Add New Menu Item</h2>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-3xl">×</button>
+                </div>
+                
+                <form id="menuItemForm" onsubmit="saveMenuItem(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Item Name</label>
+                            <input type="text" id="itemName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Price ($)</label>
+                            <input type="number" id="itemPrice" step="0.01" min="0" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Category</label>
+                            <select id="itemCategory" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                                <option value="">Select Category</option>
+                                <option value="coffee">Coffee</option>
+                                <option value="pastries">Pastries</option>
+                                <option value="sandwiches">Sandwiches</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Emoji Icon</label>
+                            <input type="text" id="itemImage" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" placeholder="☕" required>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Description</label>
+                        <textarea id="itemDescription" rows="3" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required></textarea>
+                    </div>
+                    
+                    <div class="flex space-x-4 mt-8">
+                        <button type="button" onclick="closeModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-xl font-bold transition-all">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 starbucks-gradient text-white py-3 rounded-xl font-bold hover:shadow-lg transition-all">
+                            <span id="saveButtonText">Add Item</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Add/Edit Inventory Item Modal -->
+        <div id="inventoryItemModal" class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800" id="inventoryModalTitle">Add Inventory Item</h2>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-3xl">×</button>
+                </div>
+                
+                <form id="inventoryItemForm" onsubmit="saveInventoryItem(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Item Name</label>
+                            <input type="text" id="invItemName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Category</label>
+                            <select id="invItemCategory" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                                <option value="">Select Category</option>
+                                <option value="coffee">Coffee Beans</option>
+                                <option value="pastries">Pastry Ingredients</option>
+                                <option value="supplies">Supplies</option>
+                                <option value="dairy">Dairy Products</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Current Stock</label>
+                            <input type="number" id="invItemStock" min="0" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Unit</label>
+                            <select id="invItemUnit" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                                <option value="">Select Unit</option>
+                                <option value="lbs">Pounds (lbs)</option>
+                                <option value="kg">Kilograms (kg)</option>
+                                <option value="pieces">Pieces</option>
+                                <option value="gallons">Gallons</option>
+                                <option value="liters">Liters</option>
+                                <option value="boxes">Boxes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Low Stock Alert</label>
+                            <input type="number" id="invItemLowStock" min="0" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Cost per Unit ($)</label>
+                            <input type="number" id="invItemCost" step="0.01" min="0" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none" required>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4 mt-8">
+                        <button type="button" onclick="closeModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-xl font-bold transition-all">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl font-bold transition-all">
+                            <span id="invSaveButtonText">Add Item</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Order Button -->
+    <button id="orderFloatingBtn" onclick="toggleOrderSummary()" class="fixed bottom-6 right-6 starbucks-gradient text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-all z-40 pulse-glow" style="display: none;">
+        🛒
+        <span id="orderBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold" style="display: none;">0</span>
+    </button>
+
+    <script>
+        // Customer App State
+        let partySize = 1;
+        let currentCategory = 'coffee';
+        let cart = [];
+        let diningOption = null; // 'eat-in' or 'take-out'
+        let selectedTable = null;
+        let pickupOption = null; // 'asap' or 'scheduled'
+        let selectedPickupTime = null;
+        let customerTables = [];
+        
+        // Sample Menu Data
+        const menuData = {
+            coffee: [
+                { id: 1, name: 'Zema Signature Espresso', description: 'Rich, bold espresso shot with premium Ethiopian beans', price: 3.50, image: '☕', category: 'coffee' },
+                { id: 2, name: 'Caramel Macchiato', description: 'Smooth espresso with steamed milk and caramel drizzle', price: 5.50, image: '🥛', category: 'coffee' },
+                { id: 3, name: 'Vanilla Latte', description: 'Creamy latte with vanilla syrup and foam art', price: 4.75, image: '☕', category: 'coffee' },
+                { id: 4, name: 'Iced Americano', description: 'Refreshing iced coffee with bold espresso flavor', price: 4.25, image: '🧊', category: 'coffee' }
+            ],
+            pastries: [
+                { id: 5, name: 'Ethiopian Honey Croissant', description: 'Buttery croissant with local Ethiopian honey', price: 4.00, image: '🥐', category: 'pastries' },
+                { id: 6, name: 'Blueberry Muffin', description: 'Moist muffin packed with fresh blueberries', price: 3.75, image: '🧁', category: 'pastries' },
+                { id: 7, name: 'Chocolate Scone', description: 'Rich chocolate scone with Ethiopian coffee beans', price: 4.50, image: '🍪', category: 'pastries' },
+                { id: 8, name: 'Cinnamon Roll', description: 'Warm cinnamon roll with cream cheese glaze', price: 5.25, image: '🌀', category: 'pastries' }
+            ],
+            sandwiches: [
+                { id: 9, name: 'Zema Club Sandwich', description: 'Premium turkey with bacon, lettuce, and tomato', price: 8.50, image: '🥪', category: 'sandwiches' },
+                { id: 10, name: 'Veggie Wrap', description: 'Fresh vegetables with hummus in a spinach wrap', price: 7.25, image: '🌯', category: 'sandwiches' },
+                { id: 11, name: 'Grilled Panini', description: 'Pressed sandwich with mozzarella and basil', price: 9.00, image: '🥖', category: 'sandwiches' },
+                { id: 12, name: 'Breakfast Bagel', description: 'Everything bagel with egg, cheese, and bacon', price: 6.75, image: '🥯', category: 'sandwiches' }
+            ]
+        };
+        
+        // Initialize Customer App
+        function initCustomerApp() {
+            showScreen('welcome');
+            loadMenu();
+            initializeCustomerTables();
+        }
+        
+        // Initialize Customer Tables (sync with owner tables)
+        function initializeCustomerTables() {
+            customerTables = [];
+            for (let i = 1; i <= 12; i++) {
+                customerTables.push({
+                    number: i,
+                    status: Math.random() > 0.7 ? 'occupied' : 'available',
+                    capacity: i <= 4 ? 2 : i <= 8 ? 4 : 6 // Small, medium, large tables
+                });
+            }
+        }
+        
+        // Dining Option Selection
+        function selectDiningOption(option) {
+            diningOption = option;
+            
+            // Visual feedback
+            document.querySelectorAll('.dining-option-btn').forEach(btn => {
+                btn.classList.remove('bg-green-100', 'border-green-400', 'scale-105');
+            });
+            
+            event.target.closest('.dining-option-btn').classList.add('bg-green-100', 'border-green-400', 'scale-105');
+            
+            setTimeout(() => {
+                showScreen('party-size');
+            }, 500);
+        }
+        
+        // Screen Navigation
+        function showScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            document.getElementById(screenName).classList.add('active');
+        }
+        
+        // Party Size Selection
+        function selectPartySize(size) {
+            partySize = size;
+            
+            document.querySelectorAll('.party-btn').forEach(btn => {
+                btn.classList.remove('bg-green-100', 'border-green-400', 'scale-105');
+            });
+            
+            event.target.closest('.party-btn').classList.add('bg-green-100', 'border-green-400', 'scale-105');
+            
+            setTimeout(() => {
+                if (diningOption === 'eat-in') {
+                    document.getElementById('partySizeDisplay').textContent = size;
+                    showScreen('table-selection');
+                    loadCustomerTableMap();
+                } else if (diningOption === 'take-out') {
+                    showScreen('quick-pick');
+                    loadQuickPickItems();
+                }
+            }, 500);
+        }
+        
+        // Table Selection Functions
+        function loadCustomerTableMap() {
+            const tableMap = document.getElementById('customerTableMap');
+            tableMap.innerHTML = '';
+            
+            customerTables.forEach(table => {
+                const isAvailable = table.status === 'available' && table.capacity >= partySize;
+                const statusColors = {
+                    'available': isAvailable ? 'bg-green-100 border-green-300 text-green-800 cursor-pointer hover:bg-green-200' : 'bg-gray-100 border-gray-300 text-gray-500 cursor-not-allowed',
+                    'occupied': 'bg-red-100 border-red-300 text-red-800 cursor-not-allowed',
+                    'selected': 'bg-blue-100 border-blue-400 text-blue-800 cursor-pointer'
+                };
+                
+                const displayStatus = selectedTable === table.number ? 'selected' : table.status;
+                const tableCard = document.createElement('div');
+                tableCard.className = `${statusColors[displayStatus]} border-2 rounded-2xl p-6 text-center card-hover transition-all`;
+                
+                tableCard.innerHTML = `
+                    <div class="text-3xl mb-2">🪑</div>
+                    <div class="font-bold text-lg">Table ${table.number}</div>
+                    <div class="text-sm">Seats ${table.capacity}</div>
+                    <div class="text-xs mt-1 capitalize">
+                        ${selectedTable === table.number ? 'Selected' : 
+                          !isAvailable && table.status === 'available' ? 'Too Small' : 
+                          table.status}
+                    </div>
+                `;
+                
+                if (isAvailable) {
+                    tableCard.onclick = () => selectCustomerTable(table.number);
+                }
+                
+                tableMap.appendChild(tableCard);
+            });
+        }
+        
+        function selectCustomerTable(tableNumber) {
+            selectedTable = tableNumber;
+            loadCustomerTableMap();
+            
+            // Enable continue button
+            const continueBtn = document.getElementById('continueToMenuBtn');
+            continueBtn.disabled = false;
+            continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            continueBtn.classList.add('hover:scale-105');
+            
+            showNotification(`Table ${tableNumber} selected!`, 'success');
+        }
+        
+        function proceedToMenu() {
+            if (selectedTable) {
+                showScreen('menu');
+            }
+        }
+        
+        // Quick Pick Functions
+        function loadQuickPickItems() {
+            const grid = document.getElementById('quickPickGrid');
+            grid.innerHTML = '';
+            
+            // Popular items from different categories
+            const quickPickItems = [
+                { id: 1, name: 'Zema Signature Espresso', description: 'Rich, bold espresso shot with premium Ethiopian beans', price: 3.50, image: '☕', category: 'coffee', popular: true },
+                { id: 2, name: 'Caramel Macchiato', description: 'Smooth espresso with steamed milk and caramel drizzle', price: 5.50, image: '🥛', category: 'coffee', popular: true },
+                { id: 5, name: 'Ethiopian Honey Croissant', description: 'Buttery croissant with local Ethiopian honey', price: 4.00, image: '🥐', category: 'pastries', popular: true },
+                { id: 9, name: 'Zema Club Sandwich', description: 'Premium turkey with bacon, lettuce, and tomato', price: 8.50, image: '🥪', category: 'sandwiches', popular: true }
+            ];
+            
+            quickPickItems.forEach((item, index) => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'menu-item-enter bg-white rounded-3xl shadow-xl overflow-hidden card-hover relative';
+                itemCard.style.animationDelay = `${index * 0.1}s`;
+                
+                itemCard.innerHTML = `
+                    <div class="absolute top-4 left-4 bg-gradient-to-r from-amber-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                        ⭐ Popular
+                    </div>
+                    <div class="relative">
+                        <div class="h-48 bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
+                            <div class="text-8xl">${item.image}</div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white rounded-full px-3 py-1 shadow-lg">
+                            <span class="text-lg font-bold text-green-600">$${item.price.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${item.name}</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">${item.description}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full order-ripple starbucks-gradient text-white py-3 rounded-2xl font-bold hover:shadow-lg transition-all">
+                            Quick Add
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(itemCard);
+            });
+        }
+        
+        function proceedToPickupTime() {
+            showScreen('pickup-time');
+            generateTimeSlots();
+        }
+        
+        // Pickup Time Functions
+        function selectPickupOption(option) {
+            pickupOption = option;
+            
+            document.querySelectorAll('.pickup-option-btn').forEach(btn => {
+                btn.classList.remove('bg-green-100', 'border-green-400', 'scale-105');
+            });
+            
+            event.target.closest('.pickup-option-btn').classList.add('bg-green-100', 'border-green-400', 'scale-105');
+            
+            if (option === 'asap') {
+                selectedPickupTime = new Date(Date.now() + 15 * 60000); // 15 minutes from now
+                document.getElementById('timeSlots').classList.add('hidden');
+                enableCheckoutButton();
+            } else if (option === 'scheduled') {
+                document.getElementById('timeSlots').classList.remove('hidden');
+                selectedPickupTime = null;
+                disableCheckoutButton();
+            }
+        }
+        
+        function generateTimeSlots() {
+            const grid = document.getElementById('timeSlotsGrid');
+            grid.innerHTML = '';
+            
+            const now = new Date();
+            const slots = [];
+            
+            // Generate time slots every 30 minutes for the next 4 hours
+            for (let i = 1; i <= 8; i++) {
+                const slotTime = new Date(now.getTime() + (i * 30 * 60000));
+                slots.push(slotTime);
+            }
+            
+            slots.forEach(slot => {
+                const timeButton = document.createElement('button');
+                timeButton.className = 'time-slot-btn bg-white hover:bg-blue-50 border-2 border-gray-200 hover:border-blue-300 rounded-xl p-3 text-sm font-medium transition-all';
+                timeButton.textContent = slot.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                timeButton.onclick = () => selectTimeSlot(slot, timeButton);
+                
+                grid.appendChild(timeButton);
+            });
+        }
+        
+        function selectTimeSlot(time, buttonElement) {
+            selectedPickupTime = time;
+            
+            document.querySelectorAll('.time-slot-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'border-blue-400', 'text-blue-800');
+                btn.classList.add('bg-white', 'border-gray-200');
+            });
+            
+            buttonElement.classList.add('bg-blue-100', 'border-blue-400', 'text-blue-800');
+            buttonElement.classList.remove('bg-white', 'border-gray-200');
+            
+            enableCheckoutButton();
+        }
+        
+        function enableCheckoutButton() {
+            const btn = document.getElementById('continueToCheckoutBtn');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            btn.classList.add('hover:scale-105');
+        }
+        
+        function disableCheckoutButton() {
+            const btn = document.getElementById('continueToCheckoutBtn');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.classList.remove('hover:scale-105');
+        }
+        
+        function goBackFromPickupTime() {
+            if (cart.length > 0) {
+                showScreen('menu');
+            } else {
+                showScreen('quick-pick');
+            }
+        }
+        
+        // Menu Management
+        function showCategory(category) {
+            currentCategory = category;
+            
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            loadMenu();
+        }
+        
+        function loadMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            
+            const items = menuData[currentCategory] || [];
+            
+            items.forEach((item, index) => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'menu-item-enter bg-white rounded-3xl shadow-xl overflow-hidden card-hover';
+                itemCard.style.animationDelay = `${index * 0.1}s`;
+                
+                itemCard.innerHTML = `
+                    <div class="relative">
+                        <div class="h-48 bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
+                            <div class="text-8xl">${item.image}</div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white rounded-full px-3 py-1 shadow-lg">
+                            <span class="text-lg font-bold text-green-600">$${item.price.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${item.name}</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">${item.description}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full order-ripple starbucks-gradient text-white py-3 rounded-2xl font-bold hover:shadow-lg transition-all">
+                            Add to Order
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(itemCard);
+            });
+        }
+        
+        // Cart Management
+        function addToCart(itemId) {
+            const allItems = [...menuData.coffee, ...menuData.pastries, ...menuData.sandwiches];
+            const item = allItems.find(i => i.id === itemId);
+            
+            if (item) {
+                const existingItem = cart.find(cartItem => cartItem.id === itemId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...item, quantity: 1 });
+                }
+                
+                updateCartDisplay();
+                showOrderFloatingBtn();
+                showNotification(`${item.name} added to cart!`, 'success');
+            }
+        }
+        
+        function removeFromCart(itemId) {
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            if (itemIndex !== -1) {
+                if (cart[itemIndex].quantity > 1) {
+                    cart[itemIndex].quantity -= 1;
+                } else {
+                    cart.splice(itemIndex, 1);
+                }
+                updateCartDisplay();
+            }
+        }
+        
+        function updateCartDisplay() {
+            const orderItems = document.getElementById('orderItems');
+            const orderTotal = document.getElementById('orderTotal');
+            const orderBadge = document.getElementById('orderBadge');
+            
+            if (cart.length === 0) {
+                orderItems.innerHTML = '<p class="text-gray-500 text-center py-8">No items added yet</p>';
+                orderTotal.textContent = '$0.00';
+                orderBadge.style.display = 'none';
+            } else {
+                orderItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-gray-50 rounded-2xl p-4 mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">${item.image}</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">${item.name}</h4>
+                                <p class="text-sm text-gray-600">$${item.price.toFixed(2)} each</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="removeFromCart(${item.id})" class="bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center transition-all">-</button>
+                            <span class="font-bold text-lg min-w-[30px] text-center">${item.quantity}</span>
+                            <button onclick="addToCart(${item.id})" class="bg-green-500 hover:bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center transition-all">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                orderTotal.textContent = `$${total.toFixed(2)}`;
+                
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                orderBadge.textContent = totalItems;
+                orderBadge.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        function toggleOrderSummary() {
+            const summary = document.getElementById('orderSummary');
+            summary.classList.toggle('show');
+        }
+        
+        function showOrderFloatingBtn() {
+            const btn = document.getElementById('orderFloatingBtn');
+            btn.style.display = 'flex';
+        }
+        
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('Please add items to your cart first', 'error');
+                return;
+            }
+            
+            // For takeout, check if pickup time is selected
+            if (diningOption === 'take-out' && !selectedPickupTime) {
+                showNotification('Please select a pickup time', 'error');
+                return;
+            }
+            
+            // Show checkout details
+            const checkoutDetails = document.getElementById('checkoutOrderDetails');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let orderDetailsHTML = `
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <span class="font-semibold">Order #${Date.now()}</span>
+                        <span class="text-sm text-gray-600">${new Date().toLocaleTimeString()}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Order Type:</span>
+                        <span class="font-semibold capitalize">${diningOption.replace('-', ' ')}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Party Size:</span>
+                        <span class="font-semibold">${partySize} ${partySize === 1 ? 'person' : 'people'}</span>
+                    </div>
+            `;
+            
+            if (diningOption === 'eat-in' && selectedTable) {
+                orderDetailsHTML += `
+                    <div class="flex justify-between items-center">
+                        <span>Table:</span>
+                        <span class="font-semibold">Table ${selectedTable}</span>
+                    </div>
+                `;
+            }
+            
+            orderDetailsHTML += `
+                    ${cart.map(item => `
+                        <div class="flex justify-between items-center">
+                            <span>${item.quantity}x ${item.name}</span>
+                            <span class="font-semibold">$${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    `).join('')}
+                    <div class="border-t pt-2 flex justify-between items-center font-bold text-lg">
+                        <span>Total:</span>
+                        <span class="text-green-600">$${total.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+            
+            checkoutDetails.innerHTML = orderDetailsHTML;
+            
+            // Update checkout screen based on dining option
+            if (diningOption === 'take-out' && selectedPickupTime) {
+                document.getElementById('checkoutTitle').textContent = 'Order Placed Successfully! 🎉';
+                document.getElementById('checkoutSubtitle').textContent = 'Your takeout order is being prepared';
+                
+                const pickupDisplay = document.getElementById('pickupTimeDisplay');
+                const pickupTimeElement = document.getElementById('selectedPickupTime');
+                const pickupMessageElement = document.getElementById('pickupMessage');
+                
+                pickupDisplay.classList.remove('hidden');
+                pickupTimeElement.textContent = selectedPickupTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                if (pickupOption === 'asap') {
+                    pickupMessageElement.textContent = 'Your order will be ready in 10-15 minutes ☕✨';
+                } else {
+                    pickupMessageElement.textContent = 'We\'ll have your order ready at the scheduled time ⏰✨';
+                }
+            } else {
+                document.getElementById('checkoutTitle').textContent = 'Order Placed Successfully! 🎉';
+                document.getElementById('checkoutSubtitle').textContent = 'Your delicious order is being prepared with care';
+                document.getElementById('pickupTimeDisplay').classList.add('hidden');
+            }
+            
+            // Clear cart and show success
+            cart = [];
+            updateCartDisplay();
+            if (document.getElementById('orderSummary').classList.contains('show')) {
+                toggleOrderSummary();
+            }
+            showScreen('checkout');
+            
+            showNotification('Order placed successfully! 🎉', 'success');
+        }
+        
+        // Switch to Owner App
+        function switchToOwnerApp() {
+            document.getElementById('customerApp').style.display = 'none';
+            document.getElementById('ownerApp').style.display = 'block';
+            initOwnerApp();
+        }
+        
+        // Switch to Customer App
+        function switchToCustomerApp() {
+            document.getElementById('ownerApp').style.display = 'none';
+            document.getElementById('customerApp').style.display = 'block';
+        }
+        
+        // Reset to Welcome Screen
+        function resetToWelcome() {
+            // Reset all customer app state
+            partySize = 1;
+            diningOption = null;
+            selectedTable = null;
+            pickupOption = null;
+            selectedPickupTime = null;
+            cart = [];
+            
+            // Reset UI elements
+            updateCartDisplay();
+            document.getElementById('orderFloatingBtn').style.display = 'none';
+            
+            // Clear any active selections
+            document.querySelectorAll('.dining-option-btn, .party-btn, .pickup-option-btn, .time-slot-btn').forEach(btn => {
+                btn.classList.remove('bg-green-100', 'border-green-400', 'scale-105', 'bg-blue-100', 'border-blue-400', 'text-blue-800');
+            });
+            
+            // Hide order summary if open
+            if (document.getElementById('orderSummary').classList.contains('show')) {
+                toggleOrderSummary();
+            }
+            
+            // Show welcome screen
+            showScreen('welcome');
+        }
+        
+        // Utility Functions
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-6 z-50 px-6 py-4 rounded-2xl shadow-2xl text-white font-bold transform translate-x-full transition-all duration-500`;
+            
+            const colors = {
+                'success': 'bg-green-500',
+                'error': 'bg-red-500',
+                'info': 'bg-blue-500'
+            };
+            
+            notification.classList.add(colors[type]);
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Initialize customer app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initCustomerApp);
+    </script>
+    
+    <!-- Owner App (Hidden by default) -->
+    <div id="ownerApp" class="min-h-screen relative overflow-hidden" style="display: none; background: linear-gradient(135deg, #F7F3F0 0%, #E8DDD4 50%, #D4C4B0 100%);">
+        
+        <!-- Owner Header -->
+        <header class="fixed top-0 left-0 right-0 z-50 glass-morphism border-b border-white/20">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="steaming-mug">
+                        <div class="w-12 h-12 coffee-gradient rounded-full flex items-center justify-center text-2xl">
+                            ☕
+                        </div>
+                        <div class="steam steam-1">💨</div>
+                        <div class="steam steam-2">💨</div>
+                        <div class="steam steam-3">💨</div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Zema Coffee House</h1>
+                        <p class="text-sm text-gray-600">Owner Dashboard</p>
+                    </div>
+                </div>
+                
+                <nav class="flex space-x-2">
+                    <button onclick="showOwnerScreen('dashboard')" class="owner-nav-btn bg-white/50 px-4 py-2 rounded-xl font-medium transition-all hover:bg-white/70" data-screen="dashboard">
+                        📊 Dashboard
+                    </button>
+                    <button onclick="showOwnerScreen('orders')" class="owner-nav-btn px-4 py-2 rounded-xl font-medium transition-all hover:bg-white/50" data-screen="orders">
+                        📋 Orders
+                    </button>
+                    <button onclick="showOwnerScreen('menu-management')" class="owner-nav-btn px-4 py-2 rounded-xl font-medium transition-all hover:bg-white/50" data-screen="menu-management">
+                        ☕ Menu
+                    </button>
+                    <button onclick="showOwnerScreen('inventory')" class="owner-nav-btn px-4 py-2 rounded-xl font-medium transition-all hover:bg-white/50" data-screen="inventory">
+                        📦 Inventory
+                    </button>
+                    <button onclick="switchToCustomerApp()" class="px-4 py-2 bg-green-500 text-white rounded-xl font-medium transition-all hover:bg-green-600">
+                        👤 Customer View
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Owner Dashboard -->
+        <div id="dashboard" class="owner-screen active pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-7xl mx-auto">
+                    
+                    <!-- Dashboard Header -->
+                    <div class="text-center mb-12 fade-in-up">
+                        <div class="steaming-mug mb-6">
+                            <div class="text-6xl">☕</div>
+                            <div class="steam steam-1">💨</div>
+                            <div class="steam steam-2">💨</div>
+                            <div class="steam steam-3">💨</div>
+                        </div>
+                        <h1 class="text-4xl font-bold text-gray-800 mb-4">Owner Dashboard</h1>
+                        <p class="text-xl text-gray-600">Complete cafe overview and analytics</p>
+                    </div>
+                    
+                    <!-- Stats Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Today's Revenue</p>
+                                    <p class="text-3xl font-bold text-green-600" id="ownerTodayRevenue">$0</p>
+                                </div>
+                                <div class="text-4xl">💰</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Orders Today</p>
+                                    <p class="text-3xl font-bold text-blue-600" id="ownerTodayOrders">0</p>
+                                </div>
+                                <div class="text-4xl">📋</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Active Tables</p>
+                                    <p class="text-3xl font-bold text-purple-600" id="ownerActiveTables">0</p>
+                                </div>
+                                <div class="text-4xl">🪑</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Avg. Order Time</p>
+                                    <p class="text-3xl font-bold text-orange-600" id="ownerAvgOrderTime">0m</p>
+                                </div>
+                                <div class="text-4xl">⏱️</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Table Map -->
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl fade-in-up" style="animation-delay: 0.4s;">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">Restaurant Floor Plan</h2>
+                        <div class="grid grid-cols-4 gap-8" id="ownerTableMap">
+                            <!-- Tables will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management -->
+        <div id="orders" class="owner-screen pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-7xl mx-auto">
+                    
+                    <!-- Orders Header -->
+                    <div class="flex items-center justify-between mb-12 fade-in-up">
+                        <div>
+                            <h1 class="text-4xl font-bold text-gray-800 mb-2">Order Management</h1>
+                            <p class="text-xl text-gray-600">Real-time order tracking and management</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-white rounded-2xl px-6 py-3 shadow-lg">
+                                <span class="text-sm text-gray-600">Active Orders</span>
+                                <div class="text-2xl font-bold text-green-600" id="ownerActiveOrderCount">0</div>
+                            </div>
+                            <div class="bg-white rounded-2xl px-6 py-3 shadow-lg">
+                                <span class="text-sm text-gray-600">Completed Today</span>
+                                <div class="text-2xl font-bold text-blue-600" id="ownerCompletedOrderCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Status Filters -->
+                    <div class="flex space-x-4 mb-8 fade-in-up" style="animation-delay: 0.2s;">
+                        <button onclick="filterOwnerOrders('all')" class="owner-filter-btn active bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            All Orders
+                        </button>
+                        <button onclick="filterOwnerOrders('pending')" class="owner-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            Pending
+                        </button>
+                        <button onclick="filterOwnerOrders('preparing')" class="owner-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            Preparing
+                        </button>
+                        <button onclick="filterOwnerOrders('ready')" class="owner-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            Ready
+                        </button>
+                    </div>
+                    
+                    <!-- Orders Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ownerOrdersGrid">
+                        <!-- Orders will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Management -->
+        <div id="menu-management" class="owner-screen pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-7xl mx-auto">
+                    
+                    <!-- Menu Management Header -->
+                    <div class="flex items-center justify-between mb-12 fade-in-up">
+                        <div>
+                            <h1 class="text-4xl font-bold text-gray-800 mb-2">Menu Management</h1>
+                            <p class="text-xl text-gray-600">Manage your coffee house menu items</p>
+                        </div>
+                        <button onclick="openAddItemModal()" class="starbucks-gradient text-white px-6 py-3 rounded-2xl font-bold hover:shadow-lg transition-all">
+                            + Add New Item
+                        </button>
+                    </div>
+                    
+                    <!-- Menu Categories -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="ownerMenuGrid">
+                        <!-- Menu categories will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Management -->
+        <div id="inventory" class="owner-screen pt-20">
+            <div class="min-h-screen p-6">
+                <div class="max-w-7xl mx-auto">
+                    
+                    <!-- Inventory Header -->
+                    <div class="flex items-center justify-between mb-12 fade-in-up">
+                        <div>
+                            <h1 class="text-4xl font-bold text-gray-800 mb-2">Inventory Management</h1>
+                            <p class="text-xl text-gray-600">Track and manage your stock levels</p>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button onclick="openAddInventoryModal()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold transition-all">
+                                + Add Item
+                            </button>
+                            <button onclick="generateInventoryReport()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-2xl font-bold transition-all">
+                                📊 Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventory Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Total Items</p>
+                                    <p class="text-3xl font-bold text-blue-600" id="totalInventoryItems">0</p>
+                                </div>
+                                <div class="text-4xl">📦</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Low Stock</p>
+                                    <p class="text-3xl font-bold text-red-600" id="lowStockItems">0</p>
+                                </div>
+                                <div class="text-4xl">⚠️</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Out of Stock</p>
+                                    <p class="text-3xl font-bold text-red-600" id="outOfStockItems">0</p>
+                                </div>
+                                <div class="text-4xl">❌</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Total Value</p>
+                                    <p class="text-3xl font-bold text-green-600" id="totalInventoryValue">$0</p>
+                                </div>
+                                <div class="text-4xl">💰</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventory Filters -->
+                    <div class="flex space-x-4 mb-8 fade-in-up" style="animation-delay: 0.4s;">
+                        <button onclick="filterInventory('all')" class="inventory-filter-btn active bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            All Items
+                        </button>
+                        <button onclick="filterInventory('coffee')" class="inventory-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            ☕ Coffee
+                        </button>
+                        <button onclick="filterInventory('pastries')" class="inventory-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            🥐 Pastries
+                        </button>
+                        <button onclick="filterInventory('supplies')" class="inventory-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            📦 Supplies
+                        </button>
+                        <button onclick="filterInventory('low-stock')" class="inventory-filter-btn bg-white hover:bg-gray-50 px-6 py-3 rounded-xl font-medium border-2 border-gray-200 transition-all">
+                            ⚠️ Low Stock
+                        </button>
+                    </div>
+                    
+                    <!-- Inventory Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="inventoryGrid">
+                        <!-- Inventory items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Owner App State
+        let ownerOrders = [];
+        let ownerTables = [];
+        let currentOwnerScreen = 'dashboard';
+        let inventoryItems = [];
+        let currentEditingItem = null;
+        let currentEditingInventory = null;
+        let currentInventoryFilter = 'all';
+        
+        // Initialize Owner App
+        function initOwnerApp() {
+            initializeOwnerTables();
+            generateSampleOrders();
+            initializeInventory();
+            showOwnerScreen('dashboard');
+            updateOwnerStats();
+        }
+        
+        // Owner Screen Navigation
+        function showOwnerScreen(screenName) {
+            document.querySelectorAll('.owner-screen').forEach(screen => {
+                screen.classList.remove('active');
+                screen.style.display = 'none';
+            });
+            
+            document.getElementById(screenName).classList.add('active');
+            document.getElementById(screenName).style.display = 'block';
+            currentOwnerScreen = screenName;
+            
+            // Update nav buttons
+            document.querySelectorAll('.owner-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-gray-800', 'shadow-lg');
+                btn.classList.add('text-gray-600');
+            });
+            
+            const activeBtn = document.querySelector(`[data-screen="${screenName}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-gray-800', 'shadow-lg');
+                activeBtn.classList.remove('text-gray-600');
+            }
+            
+            // Load screen-specific data
+            if (screenName === 'orders') loadOwnerOrders();
+            if (screenName === 'menu-management') loadOwnerMenu();
+            if (screenName === 'inventory') loadInventory();
+            if (screenName === 'dashboard') updateOwnerDashboard();
+        }
+        
+        // Initialize Owner Tables
+        function initializeOwnerTables() {
+            ownerTables = [];
+            for (let i = 1; i <= 12; i++) {
+                ownerTables.push({
+                    number: i,
+                    status: Math.random() > 0.7 ? 'occupied' : 'available',
+                    partySize: Math.random() > 0.7 ? Math.floor(Math.random() * 4) + 1 : 0,
+                    orderId: null
+                });
+            }
+        }
+        
+        // Generate Sample Orders
+        function generateSampleOrders() {
+            const sampleItems = [
+                { name: 'Zema Signature Espresso', price: 3.50, image: '☕' },
+                { name: 'Caramel Macchiato', price: 5.50, image: '🥛' },
+                { name: 'Ethiopian Honey Croissant', price: 4.00, image: '🥐' }
+            ];
+            
+            ownerOrders = [];
+            for (let i = 0; i < 8; i++) {
+                const randomItems = sampleItems.slice(0, Math.floor(Math.random() * 3) + 1);
+                const total = randomItems.reduce((sum, item) => sum + item.price, 0);
+                
+                ownerOrders.push({
+                    id: 1000 + i,
+                    items: randomItems,
+                    total: total,
+                    status: ['pending', 'preparing', 'ready', 'completed'][Math.floor(Math.random() * 4)],
+                    timestamp: new Date(Date.now() - Math.random() * 3600000),
+                    partySize: Math.floor(Math.random() * 4) + 1,
+                    tableNumber: Math.floor(Math.random() * 12) + 1
+                });
+            }
+        }
+        
+        // Update Owner Stats
+        function updateOwnerStats() {
+            const todayRevenue = ownerOrders.reduce((sum, order) => sum + order.total, 0);
+            const todayOrderCount = ownerOrders.length;
+            const activeTables = ownerTables.filter(t => t.status === 'occupied').length;
+            const avgTime = ownerOrders.length > 0 ? Math.floor(Math.random() * 15) + 5 : 0;
+            
+            document.getElementById('ownerTodayRevenue').textContent = `$${todayRevenue.toFixed(2)}`;
+            document.getElementById('ownerTodayOrders').textContent = todayOrderCount;
+            document.getElementById('ownerActiveTables').textContent = activeTables;
+            document.getElementById('ownerAvgOrderTime').textContent = `${avgTime}m`;
+        }
+        
+        // Update Owner Dashboard
+        function updateOwnerDashboard() {
+            updateOwnerStats();
+            loadOwnerTableMap();
+        }
+        
+        // Load Owner Table Map
+        function loadOwnerTableMap() {
+            const tableMap = document.getElementById('ownerTableMap');
+            tableMap.innerHTML = '';
+            
+            ownerTables.forEach(table => {
+                const statusColors = {
+                    'available': 'bg-green-100 border-green-300 text-green-800',
+                    'occupied': 'bg-red-100 border-red-300 text-red-800',
+                    'reserved': 'bg-yellow-100 border-yellow-300 text-yellow-800'
+                };
+                
+                const tableCard = document.createElement('div');
+                tableCard.className = `${statusColors[table.status]} border-2 rounded-2xl p-6 text-center card-hover cursor-pointer`;
+                
+                tableCard.innerHTML = `
+                    <div class="text-3xl mb-2">🪑</div>
+                    <div class="font-bold text-lg">Table ${table.number}</div>
+                    <div class="text-sm capitalize">${table.status}</div>
+                    ${table.partySize > 0 ? `<div class="text-xs mt-1">${table.partySize} guests</div>` : ''}
+                `;
+                
+                tableCard.onclick = () => toggleOwnerTableStatus(table.number);
+                tableMap.appendChild(tableCard);
+            });
+        }
+        
+        // Toggle Owner Table Status
+        function toggleOwnerTableStatus(tableNumber) {
+            const table = ownerTables.find(t => t.number === tableNumber);
+            if (table) {
+                const statuses = ['available', 'occupied', 'reserved'];
+                const currentIndex = statuses.indexOf(table.status);
+                table.status = statuses[(currentIndex + 1) % statuses.length];
+                
+                if (table.status === 'occupied') {
+                    table.partySize = Math.floor(Math.random() * 4) + 1;
+                } else {
+                    table.partySize = 0;
+                }
+                
+                loadOwnerTableMap();
+                updateOwnerStats();
+            }
+        }
+        
+        // Load Owner Orders
+        function loadOwnerOrders() {
+            const grid = document.getElementById('ownerOrdersGrid');
+            grid.innerHTML = '';
+            
+            ownerOrders.forEach((order, index) => {
+                const statusColors = {
+                    'pending': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                    'preparing': 'bg-blue-100 text-blue-800 border-blue-300',
+                    'ready': 'bg-green-100 text-green-800 border-green-300',
+                    'completed': 'bg-gray-100 text-gray-800 border-gray-300'
+                };
+                
+                const orderCard = document.createElement('div');
+                orderCard.className = 'bg-white rounded-3xl shadow-xl p-6 card-hover fade-in-up';
+                orderCard.style.animationDelay = `${index * 0.1}s`;
+                
+                orderCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Order #${order.id}</h3>
+                        <span class="px-3 py-1 rounded-full text-sm font-bold border-2 ${statusColors[order.status]}">
+                            ${order.status.toUpperCase()}
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-gray-600 mb-2">Table ${order.tableNumber} • ${order.partySize} guests</p>
+                        <p class="text-sm text-gray-500">${order.timestamp.toLocaleTimeString()}</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-bold text-gray-800 mb-2">Items:</h4>
+                        <div class="space-y-1">
+                            ${order.items.map(item => `
+                                <div class="flex justify-between text-sm">
+                                    <span>${item.image} ${item.name}</span>
+                                    <span>$${item.price.toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-lg">Total: $${order.total.toFixed(2)}</span>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        ${order.status === 'pending' ? `
+                            <button onclick="updateOwnerOrderStatus(${order.id}, 'preparing')" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-xl font-bold transition-all">
+                                Start Preparing
+                            </button>
+                        ` : ''}
+                        ${order.status === 'preparing' ? `
+                            <button onclick="updateOwnerOrderStatus(${order.id}, 'ready')" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-xl font-bold transition-all">
+                                Mark Ready
+                            </button>
+                        ` : ''}
+                        ${order.status === 'ready' ? `
+                            <button onclick="updateOwnerOrderStatus(${order.id}, 'completed')" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-2 rounded-xl font-bold transition-all">
+                                Complete Order
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                
+                grid.appendChild(orderCard);
+            });
+            
+            // Update counters
+            const activeCount = ownerOrders.filter(o => o.status !== 'completed').length;
+            const completedCount = ownerOrders.filter(o => o.status === 'completed').length;
+            
+            document.getElementById('ownerActiveOrderCount').textContent = activeCount;
+            document.getElementById('ownerCompletedOrderCount').textContent = completedCount;
+        }
+        
+        // Update Owner Order Status
+        function updateOwnerOrderStatus(orderId, newStatus) {
+            const order = ownerOrders.find(o => o.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                loadOwnerOrders();
+                updateOwnerDashboard();
+                showNotification(`Order #${orderId} updated to ${newStatus}`, 'success');
+            }
+        }
+        
+        // Filter Owner Orders
+        function filterOwnerOrders(status) {
+            document.querySelectorAll('.owner-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-100', 'border-green-400', 'text-green-800');
+                btn.classList.add('bg-white', 'border-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.add('active', 'bg-green-100', 'border-green-400', 'text-green-800');
+            event.target.classList.remove('bg-white', 'border-gray-200', 'text-gray-700');
+            
+            loadOwnerOrders();
+        }
+        
+        // Load Owner Menu
+        function loadOwnerMenu() {
+            const grid = document.getElementById('ownerMenuGrid');
+            grid.innerHTML = '';
+            
+            Object.keys(menuData).forEach(category => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'bg-white rounded-3xl shadow-xl p-6 card-hover';
+                
+                const items = menuData[category];
+                const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
+                
+                categoryCard.innerHTML = `
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">${categoryName}</h3>
+                    <div class="space-y-4">
+                        ${items.map(item => `
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">${item.image}</span>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">${item.name}</h4>
+                                        <p class="text-sm text-gray-600">$${item.price.toFixed(2)}</p>
+                                    </div>
+                                </div>
+                                <button onclick="editMenuItem(${item.id})" class="text-blue-500 hover:text-blue-700 font-semibold">
+                                    Edit
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                grid.appendChild(categoryCard);
+            });
+        }
+        
+        // Initialize Inventory
+        function initializeInventory() {
+            inventoryItems = [
+                { id: 1, name: 'Ethiopian Coffee Beans', category: 'coffee', stock: 25, unit: 'lbs', lowStockAlert: 10, cost: 12.50, image: '☕' },
+                { id: 2, name: 'Colombian Coffee Beans', category: 'coffee', stock: 18, unit: 'lbs', lowStockAlert: 10, cost: 14.00, image: '☕' },
+                { id: 3, name: 'Whole Milk', category: 'dairy', stock: 8, unit: 'gallons', lowStockAlert: 5, cost: 3.50, image: '🥛' },
+                { id: 4, name: 'Almond Milk', category: 'dairy', stock: 6, unit: 'gallons', lowStockAlert: 3, cost: 4.25, image: '🥛' },
+                { id: 5, name: 'Croissant Dough', category: 'pastries', stock: 50, unit: 'pieces', lowStockAlert: 20, cost: 0.75, image: '🥐' },
+                { id: 6, name: 'Flour', category: 'pastries', stock: 15, unit: 'lbs', lowStockAlert: 5, cost: 2.50, image: '🌾' },
+                { id: 7, name: 'Paper Cups (16oz)', category: 'supplies', stock: 200, unit: 'pieces', lowStockAlert: 50, cost: 0.15, image: '🥤' },
+                { id: 8, name: 'Coffee Filters', category: 'supplies', stock: 100, unit: 'pieces', lowStockAlert: 25, cost: 0.05, image: '📄' },
+                { id: 9, name: 'Sugar', category: 'supplies', stock: 12, unit: 'lbs', lowStockAlert: 5, cost: 1.25, image: '🍯' },
+                { id: 10, name: 'Vanilla Syrup', category: 'supplies', stock: 4, unit: 'bottles', lowStockAlert: 2, cost: 8.50, image: '🍯' }
+            ];
+        }
+        
+        // Load Inventory
+        function loadInventory() {
+            updateInventoryStats();
+            displayInventoryItems();
+        }
+        
+        // Update Inventory Stats
+        function updateInventoryStats() {
+            const totalItems = inventoryItems.length;
+            const lowStockItems = inventoryItems.filter(item => item.stock <= item.lowStockAlert && item.stock > 0).length;
+            const outOfStockItems = inventoryItems.filter(item => item.stock === 0).length;
+            const totalValue = inventoryItems.reduce((sum, item) => sum + (item.stock * item.cost), 0);
+            
+            document.getElementById('totalInventoryItems').textContent = totalItems;
+            document.getElementById('lowStockItems').textContent = lowStockItems;
+            document.getElementById('outOfStockItems').textContent = outOfStockItems;
+            document.getElementById('totalInventoryValue').textContent = `$${totalValue.toFixed(2)}`;
+        }
+        
+        // Display Inventory Items
+        function displayInventoryItems() {
+            const grid = document.getElementById('inventoryGrid');
+            grid.innerHTML = '';
+            
+            let filteredItems = inventoryItems;
+            
+            if (currentInventoryFilter !== 'all') {
+                if (currentInventoryFilter === 'low-stock') {
+                    filteredItems = inventoryItems.filter(item => item.stock <= item.lowStockAlert);
+                } else {
+                    filteredItems = inventoryItems.filter(item => item.category === currentInventoryFilter);
+                }
+            }
+            
+            filteredItems.forEach((item, index) => {
+                const isLowStock = item.stock <= item.lowStockAlert && item.stock > 0;
+                const isOutOfStock = item.stock === 0;
+                
+                const statusColor = isOutOfStock ? 'bg-red-100 border-red-300' : 
+                                  isLowStock ? 'bg-yellow-100 border-yellow-300' : 
+                                  'bg-green-100 border-green-300';
+                
+                const statusText = isOutOfStock ? 'Out of Stock' : 
+                                 isLowStock ? 'Low Stock' : 
+                                 'In Stock';
+                
+                const itemCard = document.createElement('div');
+                itemCard.className = 'bg-white rounded-3xl shadow-xl p-6 card-hover fade-in-up';
+                itemCard.style.animationDelay = `${index * 0.1}s`;
+                
+                itemCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-3xl">${item.image}</div>
+                        <span class="px-3 py-1 rounded-full text-sm font-bold border-2 ${statusColor}">
+                            ${statusText}
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">${item.name}</h3>
+                    <p class="text-gray-600 mb-4 capitalize">${item.category.replace('-', ' ')}</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Current Stock:</span>
+                            <span class="font-bold ${isOutOfStock ? 'text-red-600' : isLowStock ? 'text-yellow-600' : 'text-green-600'}">
+                                ${item.stock} ${item.unit}
+                            </span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Low Stock Alert:</span>
+                            <span class="font-bold">${item.lowStockAlert} ${item.unit}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Cost per Unit:</span>
+                            <span class="font-bold text-green-600">$${item.cost.toFixed(2)}</span>
+                        </div>
+                        <div class="flex justify-between border-t pt-2">
+                            <span class="text-gray-600">Total Value:</span>
+                            <span class="font-bold text-green-600">$${(item.stock * item.cost).toFixed(2)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="adjustInventoryStock(${item.id}, -1)" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 rounded-xl font-bold transition-all">
+                            - Remove
+                        </button>
+                        <button onclick="adjustInventoryStock(${item.id}, 1)" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-xl font-bold transition-all">
+                            + Add
+                        </button>
+                        <button onclick="editInventoryItem(${item.id})" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-xl font-bold transition-all">
+                            Edit
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(itemCard);
+            });
+        }
+        
+        // Filter Inventory
+        function filterInventory(filter) {
+            currentInventoryFilter = filter;
+            
+            document.querySelectorAll('.inventory-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-100', 'border-green-400', 'text-green-800');
+                btn.classList.add('bg-white', 'border-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.add('active', 'bg-green-100', 'border-green-400', 'text-green-800');
+            event.target.classList.remove('bg-white', 'border-gray-200', 'text-gray-700');
+            
+            displayInventoryItems();
+        }
+        
+        // Adjust Inventory Stock
+        function adjustInventoryStock(itemId, change) {
+            const item = inventoryItems.find(i => i.id === itemId);
+            if (item) {
+                const newStock = Math.max(0, item.stock + change);
+                item.stock = newStock;
+                displayInventoryItems();
+                updateInventoryStats();
+                showNotification(`${item.name} stock updated to ${newStock} ${item.unit}`, 'success');
+            }
+        }
+        
+        // Modal Management
+        function openAddItemModal() {
+            currentEditingItem = null;
+            document.getElementById('menuModalTitle').textContent = 'Add New Menu Item';
+            document.getElementById('saveButtonText').textContent = 'Add Item';
+            document.getElementById('menuItemForm').reset();
+            showModal('menuItemModal');
+        }
+        
+        function editMenuItem(itemId) {
+            const allItems = [...menuData.coffee, ...menuData.pastries, ...menuData.sandwiches];
+            const item = allItems.find(i => i.id === itemId);
+            
+            if (item) {
+                currentEditingItem = item;
+                document.getElementById('menuModalTitle').textContent = 'Edit Menu Item';
+                document.getElementById('saveButtonText').textContent = 'Update Item';
+                
+                document.getElementById('itemName').value = item.name;
+                document.getElementById('itemPrice').value = item.price;
+                document.getElementById('itemCategory').value = item.category;
+                document.getElementById('itemImage').value = item.image;
+                document.getElementById('itemDescription').value = item.description;
+                
+                showModal('menuItemModal');
+            }
+        }
+        
+        function openAddInventoryModal() {
+            currentEditingInventory = null;
+            document.getElementById('inventoryModalTitle').textContent = 'Add Inventory Item';
+            document.getElementById('invSaveButtonText').textContent = 'Add Item';
+            document.getElementById('inventoryItemForm').reset();
+            showModal('inventoryItemModal');
+        }
+        
+        function editInventoryItem(itemId) {
+            const item = inventoryItems.find(i => i.id === itemId);
+            
+            if (item) {
+                currentEditingInventory = item;
+                document.getElementById('inventoryModalTitle').textContent = 'Edit Inventory Item';
+                document.getElementById('invSaveButtonText').textContent = 'Update Item';
+                
+                document.getElementById('invItemName').value = item.name;
+                document.getElementById('invItemCategory').value = item.category;
+                document.getElementById('invItemStock').value = item.stock;
+                document.getElementById('invItemUnit').value = item.unit;
+                document.getElementById('invItemLowStock').value = item.lowStockAlert;
+                document.getElementById('invItemCost').value = item.cost;
+                
+                showModal('inventoryItemModal');
+            }
+        }
+        
+        function showModal(modalId) {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.querySelectorAll('#modalOverlay > div').forEach(modal => {
+                modal.classList.add('hidden');
+            });
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            currentEditingItem = null;
+            currentEditingInventory = null;
+        }
+        
+        // Save Menu Item
+        function saveMenuItem(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('itemName').value;
+            const price = parseFloat(document.getElementById('itemPrice').value);
+            const category = document.getElementById('itemCategory').value;
+            const image = document.getElementById('itemImage').value;
+            const description = document.getElementById('itemDescription').value;
+            
+            if (currentEditingItem) {
+                // Update existing item
+                currentEditingItem.name = name;
+                currentEditingItem.price = price;
+                currentEditingItem.description = description;
+                currentEditingItem.image = image;
+                
+                // If category changed, move item to new category
+                if (currentEditingItem.category !== category) {
+                    const oldCategory = currentEditingItem.category;
+                    const itemIndex = menuData[oldCategory].findIndex(i => i.id === currentEditingItem.id);
+                    if (itemIndex !== -1) {
+                        menuData[oldCategory].splice(itemIndex, 1);
+                        currentEditingItem.category = category;
+                        menuData[category].push(currentEditingItem);
+                    }
+                }
+                
+                showNotification('Menu item updated successfully!', 'success');
+            } else {
+                // Add new item
+                const newId = Math.max(...Object.values(menuData).flat().map(i => i.id)) + 1;
+                const newItem = {
+                    id: newId,
+                    name: name,
+                    price: price,
+                    category: category,
+                    image: image,
+                    description: description
+                };
+                
+                menuData[category].push(newItem);
+                showNotification('New menu item added successfully!', 'success');
+            }
+            
+            closeModal();
+            if (currentOwnerScreen === 'menu-management') {
+                loadOwnerMenu();
+            }
+            loadMenu(); // Update customer menu as well
+        }
+        
+        // Save Inventory Item
+        function saveInventoryItem(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('invItemName').value;
+            const category = document.getElementById('invItemCategory').value;
+            const stock = parseInt(document.getElementById('invItemStock').value);
+            const unit = document.getElementById('invItemUnit').value;
+            const lowStockAlert = parseInt(document.getElementById('invItemLowStock').value);
+            const cost = parseFloat(document.getElementById('invItemCost').value);
+            
+            if (currentEditingInventory) {
+                // Update existing item
+                currentEditingInventory.name = name;
+                currentEditingInventory.category = category;
+                currentEditingInventory.stock = stock;
+                currentEditingInventory.unit = unit;
+                currentEditingInventory.lowStockAlert = lowStockAlert;
+                currentEditingInventory.cost = cost;
+                
+                showNotification('Inventory item updated successfully!', 'success');
+            } else {
+                // Add new item
+                const newId = Math.max(...inventoryItems.map(i => i.id)) + 1;
+                const newItem = {
+                    id: newId,
+                    name: name,
+                    category: category,
+                    stock: stock,
+                    unit: unit,
+                    lowStockAlert: lowStockAlert,
+                    cost: cost,
+                    image: getCategoryIcon(category)
+                };
+                
+                inventoryItems.push(newItem);
+                showNotification('New inventory item added successfully!', 'success');
+            }
+            
+            closeModal();
+            if (currentOwnerScreen === 'inventory') {
+                loadInventory();
+            }
+        }
+        
+        // Get Category Icon
+        function getCategoryIcon(category) {
+            const icons = {
+                'coffee': '☕',
+                'pastries': '🥐',
+                'supplies': '📦',
+                'dairy': '🥛'
+            };
+            return icons[category] || '📦';
+        }
+        
+        // Generate Inventory Report
+        function generateInventoryReport() {
+            const lowStockItems = inventoryItems.filter(item => item.stock <= item.lowStockAlert);
+            const outOfStockItems = inventoryItems.filter(item => item.stock === 0);
+            const totalValue = inventoryItems.reduce((sum, item) => sum + (item.stock * item.cost), 0);
+            
+            let reportMessage = `📊 Inventory Report\n\n`;
+            reportMessage += `Total Items: ${inventoryItems.length}\n`;
+            reportMessage += `Total Value: $${totalValue.toFixed(2)}\n`;
+            reportMessage += `Low Stock Items: ${lowStockItems.length}\n`;
+            reportMessage += `Out of Stock Items: ${outOfStockItems.length}\n\n`;
+            
+            if (lowStockItems.length > 0) {
+                reportMessage += `⚠️ Items needing restock:\n`;
+                lowStockItems.forEach(item => {
+                    reportMessage += `• ${item.name}: ${item.stock} ${item.unit} (Alert: ${item.lowStockAlert})\n`;
+                });
+            }
+            
+            showNotification('Inventory report generated! Check console for details.', 'success');
+            console.log(reportMessage);
+        }
+        
+        // Add CSS for owner screens
+        const ownerStyles = document.createElement('style');
+        ownerStyles.textContent = `
+            .owner-screen {
+                display: none;
+            }
+            
+            .owner-screen.active {
+                display: block;
+            }
+        `;
+        document.head.appendChild(ownerStyles);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9883c48ef3935453',t:'MTc1OTQwMzU3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
